@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-serif antialiased;
+    background-color: #f4efe1;
+    /* faint paper grain */
+    background-image:
+      linear-gradient(rgba(24, 20, 16, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 20, 16, 0.015) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  ::selection {
+    background: #8a1c1c;
+    color: #f4efe1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-headline;
+  }
+}
+
+@layer components {
+  /* The thick + thin double rule found at the top of broadsheets */
+  .rule-double {
+    border-top: 3px solid theme("colors.ink");
+    box-shadow: 0 3px 0 theme("colors.ink");
+  }
+
+  .label-kicker {
+    @apply font-mono text-[0.65rem] uppercase tracking-[0.22em] text-accent;
+  }
+
+  .smallcaps {
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  /* Press-style sharp-cornered card */
+  .clip-card {
+    @apply border-2 border-ink bg-paper;
+  }
+  .clip-card-hover {
+    @apply transition-all duration-150 hover:-translate-y-0.5 hover:shadow-clip;
+  }
+
+  .drop-cap::first-letter {
+    @apply font-headline text-accent;
+    float: left;
+    font-size: 3.1rem;
+    line-height: 0.78;
+    padding: 0.06em 0.08em 0 0;
+    font-weight: 800;
+  }
+
+  .news-columns {
+    column-gap: 1.75rem;
+    column-rule: 1px solid theme("colors.rule");
+  }
+
+  .btn-press {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-ink px-4 py-2
+      font-mono text-xs uppercase tracking-widest text-paper transition-all
+      hover:bg-accent hover:border-accent active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-paper px-4 py-2
+      font-mono text-xs uppercase tracking-widest text-ink transition-all
+      hover:bg-ink hover:text-paper active:translate-y-px;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-ink/40 bg-paper-deep px-2.5 py-1
+      font-mono text-[0.65rem] uppercase tracking-wider text-ink-soft;
+  }
+  .chip-active {
+    @apply border-ink bg-ink text-paper;
+  }
+}
+
+/* thin scrollbars to keep the print feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9bca0 transparent;
+}
